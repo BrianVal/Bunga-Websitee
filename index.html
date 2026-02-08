@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bunga Fitri Ambarwati - Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&amp;family=Poppins:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+    
+    .font-display {
+      font-family: 'Playfair Display', serif;
+    }
+    
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+    }
+    
+    .gradient-bg {
+      background: linear-gradient(135deg, #fdf2f8 0%, #f0f9ff 50%, #fdf2f8 100%);
+    }
+    
+    .glass-card {
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+    }
+    
+    .music-note {
+      animation: float 3s ease-in-out infinite;
+    }
+    
+    .music-note:nth-child(2) {
+      animation-delay: 0.5s;
+    }
+    
+    .music-note:nth-child(3) {
+      animation-delay: 1s;
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-15px) rotate(5deg); }
+    }
+    
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 20px rgba(244, 114, 182, 0.3); }
+      50% { box-shadow: 0 0 40px rgba(244, 114, 182, 0.5); }
+    }
+    
+    .profile-ring {
+      animation: pulse-glow 2s ease-in-out infinite;
+    }
+    
+    @keyframes slide-up {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .animate-slide-up {
+      animation: slide-up 0.8s ease-out forwards;
+    }
+    
+    .delay-100 { animation-delay: 0.1s; }
+    .delay-200 { animation-delay: 0.2s; }
+    .delay-300 { animation-delay: 0.3s; }
+    .delay-400 { animation-delay: 0.4s; }
+    
+    .nav-link {
+      position: relative;
+    }
+    
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #f472b6, #60a5fa);
+      transition: width 0.3s ease;
+    }
+    
+    .nav-link:hover::after {
+      width: 100%;
+    }
+    
+    .skill-bar {
+      background: linear-gradient(90deg, #f9a8d4, #93c5fd);
+    }
+    
+    .timeline-dot {
+      background: linear-gradient(135deg, #f472b6, #60a5fa);
+    }
+    
+    .scroll-container {
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full gradient-bg scroll-container">
+  <div class="w-full min-h-full"><!-- Navigation -->
+   <nav class="fixed top-0 left-0 right-0 z-50 glass-card">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4">
+     <div class="flex items-center justify-between">
+      <div class="flex items-center gap-2">
+       <svg class="w-8 h-8 text-pink-400" viewbox="0 0 24 24" fill="currentColor"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z" />
+       </svg><span class="font-display text-xl font-semibold bg-gradient-to-r from-pink-500 to-blue-400 bg-clip-text text-transparent" id="nav-name">Bunga Fitri</span>
+      </div>
+      <div class="hidden md:flex items-center gap-8"><a href="#home" class="nav-link text-gray-700 hover:text-pink-500 transition-colors font-medium">Home</a> <a href="#about" class="nav-link text-gray-700 hover:text-pink-500 transition-colors font-medium">About</a> <a href="#skills" class="nav-link text-gray-700 hover:text-pink-500 transition-colors font-medium">Skills</a> <a href="#experience" class="nav-link text-gray-700 hover:text-pink-500 transition-colors font-medium">Experience</a> <a href="#contact" class="nav-link text-gray-700 hover:text-pink-500 transition-colors font-medium">Contact</a>
+      </div><button id="mobile-menu-btn" class="md:hidden text-gray-700 p-2">
+       <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+       </svg></button>
+     </div><!-- Mobile Menu -->
+     <div id="mobile-menu" class="hidden md:hidden mt-4 pb-4 border-t border-pink-200 pt-4">
+      <div class="flex flex-col gap-4"><a href="#home" class="text-gray-700 hover:text-pink-500 transition-colors font-medium">Home</a> <a href="#about" class="text-gray-700 hover:text-pink-500 transition-colors font-medium">About</a> <a href="#skills" class="text-gray-700 hover:text-pink-500 transition-colors font-medium">Skills</a> <a href="#experience" class="text-gray-700 hover:text-pink-500 transition-colors font-medium">Experience</a> <a href="#contact" class="text-gray-700 hover:text-pink-500 transition-colors font-medium">Contact</a>
+      </div>
+     </div>
+    </div>
+   </nav><!-- Hero Section -->
+   <section id="home" class="min-h-screen flex items-center justify-center pt-20 px-4 relative overflow-hidden"><!-- Floating Music Notes -->
+    <div class="absolute top-20 left-10 music-note text-pink-300 opacity-60">
+     <svg class="w-12 h-12" viewbox="0 0 24 24" fill="currentColor"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z" />
+     </svg>
+    </div>
+    <div class="absolute top-40 right-20 music-note text-blue-300 opacity-60">
+     <svg class="w-8 h-8" viewbox="0 0 24 24" fill="currentColor"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z" />
+     </svg>
+    </div>
+    <div class="absolute bottom-40 left-20 music-note text-pink-400 opacity-50">
+     <svg class="w-10 h-10" viewbox="0 0 24 24" fill="currentColor"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z" />
+     </svg>
+    </div>
+    <div class="text-center max-w-4xl mx-auto"><!-- Profile Photo -->
+     <div class="mb-8 animate-slide-up">
+      <div class="relative inline-block">
+       <div class="w-48 h-48 md:w-56 md:h-56 rounded-full profile-ring bg-gradient-to-br from-pink-300 via-purple-200 to-blue-300 p-1">
+        <div class="w-full h-full rounded-full bg-gray-200 flex items-center justify-center overflow-hidden"><!-- GANTI URL DI BAWAH DENGAN LINK FOTO PRIBADI --> <img src="MASUKKAN_LINK_FOTO_DISINI" alt="Foto Bunga Fitri Ambarwati" class="w-full h-full object-cover" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+         <div class="w-full h-full bg-gradient-to-br from-pink-200 to-blue-200 flex-col items-center justify-center text-pink-400" style="display: none;">
+          <svg class="w-20 h-20" fill="currentColor" viewbox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+          </svg><span class="text-xs mt-2">Tambah Foto</span>
+         </div>
+        </div>
+       </div><!-- Mic Icon -->
+       <div class="absolute -right-2 bottom-4 bg-white rounded-full p-3 shadow-lg">
+        <svg class="w-6 h-6 text-pink-500" viewbox="0 0 24 24" fill="currentColor"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm-1 1.93c-3.94-.49-7-3.85-7-7.93h2c0 3.31 2.69 6 6 6s6-2.69 6-6h2c0 4.08-3.06 7.44-7 7.93V22h-2v-6.07z" />
+        </svg>
+       </div>
+      </div>
+     </div>
+     <h1 class="font-display text-4xl md:text-6xl font-bold text-gray-800 mb-4 animate-slide-up delay-100" id="hero-name">Bunga Fitri Ambarwati</h1>
+     <p class="text-xl md:text-2xl bg-gradient-to-r from-pink-500 to-blue-500 bg-clip-text text-transparent font-medium mb-6 animate-slide-up delay-200" id="hero-tagline">Student | Singer</p>
+     <p class="text-gray-600 text-lg max-w-2xl mx-auto mb-8 animate-slide-up delay-300 leading-relaxed" id="hero-intro">Seorang pelajar kelas XII SMAN 1 Subang yang memiliki minat mendalam terhadap seni musik dan kajian tentang seni rupa beserta karya-karyanya.</p>
+     <div class="flex items-center justify-center gap-4 animate-slide-up delay-400"><a href="#contact" class="px-8 py-3 bg-gradient-to-r from-pink-400 to-pink-500 text-white rounded-full font-medium hover:shadow-lg hover:shadow-pink-300/50 transition-all duration-300 transform hover:-translate-y-1"> Hubungi Saya </a> <a href="#about" class="px-8 py-3 border-2 border-pink-400 text-pink-500 rounded-full font-medium hover:bg-pink-50 transition-all duration-300"> Tentang Saya </a>
+     </div>
+    </div>
+   </section><!-- About Section -->
+   <section id="about" class="py-20 px-4">
+    <div class="max-w-6xl mx-auto">
+     <div class="text-center mb-16">
+      <h2 class="font-display text-3xl md:text-4xl font-bold text-gray-800 mb-4">Tentang Saya</h2>
+      <div class="w-24 h-1 bg-gradient-to-r from-pink-400 to-blue-400 mx-auto rounded-full"></div>
+     </div>
+     <div class="grid md:grid-cols-2 gap-12 items-center">
+      <div class="glass-card rounded-3xl p-8 shadow-xl">
+       <div class="flex items-center gap-3 mb-6">
+        <div class="w-12 h-12 bg-gradient-to-br from-pink-400 to-pink-500 rounded-full flex items-center justify-center">
+         <svg class="w-6 h-6 text-white" viewbox="0 0 24 24" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+         </svg>
+        </div>
+        <h3 class="font-display text-xl font-semibold text-gray-800">Siapa Saya?</h3>
+       </div>
+       <p class="text-gray-600 leading-relaxed mb-4" id="about-text-1">Saya merupakan seorang pelajar yang saat ini menempuh pendidikan menengah atas di SMAN 1 Subang dengan ketertarikan utama pada bidang musik.</p>
+       <p class="text-gray-600 leading-relaxed mb-4">Minat tersebut mendorong saya untuk mempelajari berbagai teknik bernyanyi dan dinamika musik, khususnya pada materi <span class="text-pink-500 font-medium">vibrato</span>, <span class="text-pink-500 font-medium">falsetto</span>, <span class="text-pink-500 font-medium">whistle</span>, <span class="text-pink-500 font-medium">growling</span>, dan <span class="text-pink-500 font-medium">riff &amp; runs</span>.</p>
+       <p class="text-gray-600 leading-relaxed">Ke depan, saya berencana melanjutkan pendidikan ke <span class="text-blue-500 font-medium">Universitas Pendidikan Indonesia</span> pada Program Studi Pendidikan Seni Musik sebagai langkah untuk memperdalam keilmuan sekaligus mempersiapkan diri agar dapat berkontribusi di bidang musik.</p>
+      </div><!-- Education Timeline -->
+      <div class="glass-card rounded-3xl p-8 shadow-xl">
+       <div class="flex items-center gap-3 mb-6">
+        <div class="w-12 h-12 bg-gradient-to-br from-blue-400 to-blue-500 rounded-full flex items-center justify-center">
+         <svg class="w-6 h-6 text-white" viewbox="0 0 24 24" fill="currentColor"><path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z" />
+         </svg>
+        </div>
+        <h3 class="font-display text-xl font-semibold text-gray-800">Riwayat Pendidikan</h3>
+       </div>
+       <div class="space-y-6">
+        <div class="flex gap-4">
+         <div class="flex flex-col items-center">
+          <div class="w-4 h-4 timeline-dot rounded-full"></div>
+          <div class="w-0.5 h-full bg-gradient-to-b from-pink-300 to-blue-300"></div>
+         </div>
+         <div>
+          <h4 class="font-semibold text-gray-800">SDN Budi Karya</h4>
+          <p class="text-sm text-gray-500">2014 - 2019</p>
+         </div>
+        </div>
+        <div class="flex gap-4">
+         <div class="flex flex-col items-center">
+          <div class="w-4 h-4 timeline-dot rounded-full"></div>
+          <div class="w-0.5 h-full bg-gradient-to-b from-pink-300 to-blue-300"></div>
+         </div>
+         <div>
+          <h4 class="font-semibold text-gray-800">SMPN 3 Subang</h4>
+          <p class="text-sm text-gray-500">2020 - 2023</p>
+         </div>
+        </div>
+        <div class="flex gap-4">
+         <div class="flex flex-col items-center">
+          <div class="w-4 h-4 timeline-dot rounded-full"></div>
+         </div>
+         <div>
+          <h4 class="font-semibold text-gray-800">SMAN 1 Subang</h4>
+          <p class="text-sm text-gray-500">2023 - 2026</p><span class="inline-block mt-1 px-3 py-1 bg-pink-100 text-pink-600 text-xs rounded-full">Sedang Berlangsung</span>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Skills Section -->
+   <section id="skills" class="py-20 px-4 bg-white/50">
+    <div class="max-w-6xl mx-auto">
+     <div class="text-center mb-16">
+      <h2 class="font-display text-3xl md:text-4xl font-bold text-gray-800 mb-4">Keahlian</h2>
+      <div class="w-24 h-1 bg-gradient-to-r from-pink-400 to-blue-400 mx-auto rounded-full"></div>
+     </div>
+     <div class="grid md:grid-cols-3 gap-8"><!-- Skill 1 -->
+      <div class="glass-card rounded-3xl p-8 shadow-xl hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 group">
+       <div class="w-16 h-16 bg-gradient-to-br from-pink-400 to-pink-500 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+        <svg class="w-8 h-8 text-white" viewbox="0 0 24 24" fill="currentColor"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm-1 1.93c-3.94-.49-7-3.85-7-7.93h2c0 3.31 2.69 6 6 6s6-2.69 6-6h2c0 4.08-3.06 7.44-7 7.93V22h-2v-6.07z" />
+        </svg>
+       </div>
+       <h3 class="font-display text-xl font-semibold text-gray-800 mb-3">Teknik Vokal</h3>
+       <p class="text-gray-600 mb-4">Menguasai berbagai teknik bernyanyi profesional</p>
+       <div class="flex flex-wrap gap-2"><span class="px-3 py-1 bg-pink-100 text-pink-600 text-sm rounded-full">Vibrato</span> <span class="px-3 py-1 bg-blue-100 text-blue-600 text-sm rounded-full">Falsetto</span> <span class="px-3 py-1 bg-purple-100 text-purple-600 text-sm rounded-full">Whistle</span> <span class="px-3 py-1 bg-pink-100 text-pink-600 text-sm rounded-full">Growling</span> <span class="px-3 py-1 bg-blue-100 text-blue-600 text-sm rounded-full">Riff &amp; Runs</span>
+       </div>
+      </div><!-- Skill 2 -->
+      <div class="glass-card rounded-3xl p-8 shadow-xl hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 group">
+       <div class="w-16 h-16 bg-gradient-to-br from-blue-400 to-blue-500 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+        <svg class="w-8 h-8 text-white" viewbox="0 0 24 24" fill="currentColor"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z" />
+        </svg>
+       </div>
+       <h3 class="font-display text-xl font-semibold text-gray-800 mb-3">Teori Musik</h3>
+       <p class="text-gray-600 mb-4">Memahami tangga nada dan teori musik dasar</p>
+       <div class="flex flex-wrap gap-2"><span class="px-3 py-1 bg-blue-100 text-blue-600 text-sm rounded-full">Tangga Nada</span> <span class="px-3 py-1 bg-pink-100 text-pink-600 text-sm rounded-full">Notasi</span> <span class="px-3 py-1 bg-purple-100 text-purple-600 text-sm rounded-full">Harmoni</span>
+       </div>
+      </div><!-- Skill 3 -->
+      <div class="glass-card rounded-3xl p-8 shadow-xl hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 group">
+       <div class="w-16 h-16 bg-gradient-to-br from-purple-400 to-pink-400 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+        <svg class="w-8 h-8 text-white" viewbox="0 0 24 24" fill="currentColor"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z" />
+        </svg>
+       </div>
+       <h3 class="font-display text-xl font-semibold text-gray-800 mb-3">Songwriting</h3>
+       <p class="text-gray-600 mb-4">Menciptakan lagu dengan lirik dan melodi original</p>
+       <div class="flex flex-wrap gap-2"><span class="px-3 py-1 bg-purple-100 text-purple-600 text-sm rounded-full">Lirik</span> <span class="px-3 py-1 bg-pink-100 text-pink-600 text-sm rounded-full">Melodi</span> <span class="px-3 py-1 bg-blue-100 text-blue-600 text-sm rounded-full">Komposisi</span>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Experience Section -->
+   <section id="experience" class="py-20 px-4">
+    <div class="max-w-6xl mx-auto">
+     <div class="text-center mb-16">
+      <h2 class="font-display text-3xl md:text-4xl font-bold text-gray-800 mb-4">Pengalaman &amp; Prestasi</h2>
+      <div class="w-24 h-1 bg-gradient-to-r from-pink-400 to-blue-400 mx-auto rounded-full"></div>
+     </div>
+     <div class="grid md:grid-cols-3 gap-8"><!-- Organization -->
+      <div class="glass-card rounded-3xl p-8 shadow-xl">
+       <div class="flex items-center gap-3 mb-6">
+        <div class="w-12 h-12 bg-gradient-to-br from-pink-400 to-pink-500 rounded-full flex items-center justify-center">
+         <svg class="w-6 h-6 text-white" viewbox="0 0 24 24" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z" />
+         </svg>
+        </div>
+        <h3 class="font-display text-xl font-semibold text-gray-800">Organisasi</h3>
+       </div>
+       <div class="bg-gradient-to-br from-pink-50 to-blue-50 rounded-2xl p-6">
+        <div class="flex items-center gap-2 mb-2">
+         <svg class="w-5 h-5 text-pink-500" viewbox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+         </svg><span class="text-pink-500 font-semibold text-sm">Ketua</span>
+        </div>
+        <h4 class="font-semibold text-gray-800 mb-1">Ekstrakulikuler Jurnalistik</h4>
+        <p class="text-gray-500 text-sm">SMPN 3 Subang</p>
+       </div>
+      </div><!-- Certificates -->
+      <div class="glass-card rounded-3xl p-8 shadow-xl">
+       <div class="flex items-center gap-3 mb-6">
+        <div class="w-12 h-12 bg-gradient-to-br from-blue-400 to-blue-500 rounded-full flex items-center justify-center">
+         <svg class="w-6 h-6 text-white" viewbox="0 0 24 24" fill="currentColor"><path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-1 9h-4v4h-2v-4H9V9h4V5h2v4h4v2z" />
+         </svg>
+        </div>
+        <h3 class="font-display text-xl font-semibold text-gray-800">Sertifikat</h3>
+       </div>
+       <div class="space-y-4">
+        <div class="flex items-start gap-3">
+         <div class="w-8 h-8 bg-yellow-100 rounded-full flex items-center justify-center flex-shrink-0 mt-1"><span class="text-yellow-600 font-bold text-sm">🥉</span>
+         </div>
+         <div>
+          <h4 class="font-semibold text-gray-800 text-sm">Juara 3 Solo Vokal</h4>
+          <p class="text-gray-500 text-xs">HUT SMERI • 2021</p>
+         </div>
+        </div>
+        <div class="flex items-start gap-3">
+         <div class="w-8 h-8 bg-pink-100 rounded-full flex items-center justify-center flex-shrink-0 mt-1"><span class="text-pink-600 font-bold text-sm">⭐</span>
+         </div>
+         <div>
+          <h4 class="font-semibold text-gray-800 text-sm">Juara Favorit Solo Vokal</h4>
+          <p class="text-gray-500 text-xs">HAPMI • 2024</p>
+         </div>
+        </div>
+        <div class="flex items-start gap-3">
+         <div class="w-8 h-8 bg-yellow-100 rounded-full flex items-center justify-center flex-shrink-0 mt-1"><span class="text-yellow-600 font-bold text-sm">🥉</span>
+         </div>
+         <div>
+          <h4 class="font-semibold text-gray-800 text-sm">Juara 3 Solo Vokal</h4>
+          <p class="text-gray-500 text-xs">HUT SMANDA • 2021</p>
+         </div>
+        </div>
+       </div>
+      </div><!-- Achievement -->
+      <div class="glass-card rounded-3xl p-8 shadow-xl">
+       <div class="flex items-center gap-3 mb-6">
+        <div class="w-12 h-12 bg-gradient-to-br from-purple-400 to-pink-400 rounded-full flex items-center justify-center">
+         <svg class="w-6 h-6 text-white" viewbox="0 0 24 24" fill="currentColor"><path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94.63 1.5 1.98 2.63 3.61 2.96V19H7v2h10v-2h-4v-3.1c1.63-.33 2.98-1.46 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2zM5 8V7h2v3.82C5.84 10.4 5 9.3 5 8zm14 0c0 1.3-.84 2.4-2 2.82V7h2v1z" />
+         </svg>
+        </div>
+        <h3 class="font-display text-xl font-semibold text-gray-800">Prestasi</h3>
+       </div>
+       <div class="bg-gradient-to-br from-purple-50 to-pink-50 rounded-2xl p-6">
+        <div class="flex items-center gap-2 mb-3">
+         <svg class="w-6 h-6 text-purple-500" viewbox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+         </svg><span class="bg-gradient-to-r from-purple-500 to-pink-500 bg-clip-text text-transparent font-bold">TOP 10</span>
+        </div>
+        <h4 class="font-semibold text-gray-800 mb-1">10 Besar Solo Vokal</h4>
+        <p class="text-gray-600 text-sm mb-2">FLS3N Tingkat Kabupaten</p><span class="inline-block px-3 py-1 bg-purple-100 text-purple-600 text-xs rounded-full">2025</span>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Contact Section -->
+   <section id="contact" class="py-20 px-4 bg-white/50">
+    <div class="max-w-4xl mx-auto">
+     <div class="text-center mb-16">
+      <h2 class="font-display text-3xl md:text-4xl font-bold text-gray-800 mb-4">Hubungi Saya</h2>
+      <div class="w-24 h-1 bg-gradient-to-r from-pink-400 to-blue-400 mx-auto rounded-full"></div>
+     </div>
+     <div class="glass-card rounded-3xl p-8 md:p-12 shadow-xl">
+      <div class="grid md:grid-cols-2 gap-8"><!-- Contact Info -->
+       <div>
+        <h3 class="font-display text-2xl font-semibold text-gray-800 mb-6">Mari Terhubung!</h3>
+        <p class="text-gray-600 mb-8">Jangan ragu untuk menghubungi saya melalui email atau media sosial di bawah ini.</p><!-- Email -->
+        <div class="flex items-center gap-4 mb-6">
+         <div class="w-12 h-12 bg-gradient-to-br from-pink-400 to-pink-500 rounded-xl flex items-center justify-center">
+          <svg class="w-6 h-6 text-white" viewbox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
+          </svg>
+         </div>
+         <div>
+          <p class="text-sm text-gray-500">Email</p><a href="mailto:bungaflow1017@gmail.com" class="text-gray-800 font-medium hover:text-pink-500 transition-colors" id="contact-email">bungaflow1017@gmail.com</a>
+         </div>
+        </div><!-- Social Media -->
+        <div class="space-y-4">
+         <p class="text-sm text-gray-500 font-medium">Media Sosial</p>
+         <div class="flex items-center gap-4">
+          <div class="w-10 h-10 bg-gradient-to-br from-purple-500 to-pink-500 rounded-xl flex items-center justify-center">
+           <svg class="w-5 h-5 text-white" viewbox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+           </svg>
+          </div><a href="https://www.instagram.com/flowbiee" target="_blank" rel="noopener noreferrer" class="text-gray-700 hover:text-pink-500 transition-colors">@flowbiee</a>
+         </div>
+         <div class="flex items-center gap-4">
+          <div class="w-10 h-10 bg-gradient-to-br from-gray-800 to-gray-900 rounded-xl flex items-center justify-center">
+           <svg class="w-5 h-5 text-white" viewbox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1-.1z" />
+           </svg>
+          </div><a href="https://www.tiktok.com/@flowbieee" target="_blank" rel="noopener noreferrer" class="text-gray-700 hover:text-pink-500 transition-colors">@flowbieee</a>
+         </div>
+         <div class="flex items-center gap-4">
+          <div class="w-10 h-10 bg-gradient-to-br from-green-500 to-green-600 rounded-xl flex items-center justify-center">
+           <svg class="w-5 h-5 text-white" viewbox="0 0 24 24" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z" />
+           </svg>
+          </div><a href="https://open.spotify.com/artist/4tmOIjxihV2IEE9zUHXGmE" target="_blank" rel="noopener noreferrer" class="text-gray-700 hover:text-pink-500 transition-colors">Flowbie</a>
+         </div>
+        </div>
+       </div><!-- Decorative -->
+       <div class="hidden md:flex items-center justify-center">
+        <div class="relative">
+         <div class="w-48 h-48 bg-gradient-to-br from-pink-200 to-blue-200 rounded-full opacity-50 animate-pulse"></div>
+         <div class="absolute inset-0 flex items-center justify-center">
+          <svg class="w-24 h-24 text-pink-400" viewbox="0 0 24 24" fill="currentColor"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z" />
+          </svg>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Footer -->
+   <footer class="py-8 px-4 border-t border-pink-100">
+    <div class="max-w-6xl mx-auto">
+     <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-2">
+       <svg class="w-6 h-6 text-pink-400" viewbox="0 0 24 24" fill="currentColor"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z" />
+       </svg><span class="text-gray-600">© Bunga Fitri - 2026</span>
+      </div>
+      <div class="flex items-center gap-6"><a href="https://www.instagram.com/flowbiee" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-pink-500 transition-colors">
+        <svg class="w-6 h-6" viewbox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+        </svg></a> <a href="https://www.tiktok.com/@flowbieee" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-pink-500 transition-colors">
+        <svg class="w-6 h-6" viewbox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1-.1z" />
+        </svg></a> <a href="https://open.spotify.com/artist/4tmOIjxihV2IEE9zUHXGmE" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-green-500 transition-colors">
+        <svg class="w-6 h-6" viewbox="0 0 24 24" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z" />
+        </svg></a>
+      </div>
+      <p class="text-gray-400 text-sm text-center md:text-right">Dibuat dengan 💗 untuk musik</p>
+     </div>
+    </div>
+   </footer>
+  </div>
+  <script>
+    const defaultConfig = {
+      hero_name: 'Bunga Fitri Ambarwati',
+      hero_tagline: 'Student | Singer',
+      about_intro: 'Seorang pelajar kelas XII SMAN 1 Subang yang memiliki minat mendalam terhadap seni musik dan kajian tentang seni rupa beserta karya-karyanya.',
+      contact_email: 'bungaflow1017@gmail.com'
+    };
+
+    let config = { ...defaultConfig };
+
+    function onConfigChange(cfg) {
+      config = { ...config, ...cfg };
+      
+      const heroName = document.getElementById('hero-name');
+      if (heroName) heroName.textContent = config.hero_name || defaultConfig.hero_name;
+      
+      const navName = document.getElementById('nav-name');
+      if (navName) {
+        const fullName = config.hero_name || defaultConfig.hero_name;
+        const nameParts = fullName.split(' ');
+        navName.textContent = nameParts.slice(0, 2).join(' ');
+      }
+      
+      const heroTagline = document.getElementById('hero-tagline');
+      if (heroTagline) heroTagline.textContent = config.hero_tagline || defaultConfig.hero_tagline;
+      
+      const heroIntro = document.getElementById('hero-intro');
+      if (heroIntro) heroIntro.textContent = config.about_intro || defaultConfig.about_intro;
+      
+      const contactEmail = document.getElementById('contact-email');
+      if (contactEmail) {
+        contactEmail.textContent = config.contact_email || defaultConfig.contact_email;
+        contactEmail.href = 'mailto:' + (config.contact_email || defaultConfig.contact_email);
+      }
+    }
+
+    function mapToCapabilities(cfg) {
+      return {
+        recolorables: [],
+        borderables: [],
+        fontEditable: undefined,
+        fontSizeable: undefined
+      };
+    }
+
+    function mapToEditPanelValues(cfg) {
+      return new Map([
+        ['hero_name', cfg.hero_name || defaultConfig.hero_name],
+        ['hero_tagline', cfg.hero_tagline || defaultConfig.hero_tagline],
+        ['about_intro', cfg.about_intro || defaultConfig.about_intro],
+        ['contact_email', cfg.contact_email || defaultConfig.contact_email]
+      ]);
+    }
+
+    // Mobile menu toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    
+    if (mobileMenuBtn && mobileMenu) {
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+      
+      // Close menu when clicking a link
+      mobileMenu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+        });
+      });
+    }
+
+    // Smooth scroll for navigation
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+
+    // Initialize SDK
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities,
+        mapToEditPanelValues
+      });
+    } else {
+      onConfigChange(defaultConfig);
+    }
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9cab1884258bb29b',t:'MTc3MDU1MzM4MC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
